@@ -11,8 +11,7 @@ inputs:
   - name: ncbi
     sequences: "https://data.nextstrain.org/files/workflows/mumps/sequences.fasta.zst"
     metadata: "https://data.nextstrain.org/files/workflows/mumps/metadata.tsv.zst"
-
-strain_id_field: "accession"
+    id_field: "accession"
 
 # Merge in clade_membership column from {metadata} file
 # If not defined, use {fallback} column

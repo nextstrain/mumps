@@ -6,6 +6,8 @@ the outputs of the workflows.
 
 ## 2026
 
+* 3 October 2026: phylogenetic and nextclade - Support per input id fields. **This is a breaking change**.
+  * The config param `strain_id_field` has been replaced by input-specific `id_field` params.
 * 14 October 2026: phylogenetic - support use of cached remote inputs
     * See https://github.com/nextstrain/shared/pull/87 for more details.
 * 20 July 2026: `filter` is replaced with `subsample`. See updated default config for the expected schema. **This is a breaking change**.

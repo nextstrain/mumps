@@ -28,16 +28,18 @@ rule merge_clade_membership:
     benchmark:
         "benchmarks/{build}/merge_clade_membership.txt",
     params:
-        metadata_id=config.get("strain_id_field", "strain"),
-        clade_membership_id=config["clade_membership"]["id_field"],
+        # Hard-coded id field from from phylogenetic/rules/merge_inputs.smk
+        metadata_id="id",
+        clade_membership_id=config['clade_membership']['id_field'],
     shell:
         r"""
         exec &> >(tee {log:q})
 
         augur merge \
-        --metadata a={input.metadata:q} b={input.clade_membership:q} \
-        --metadata-id-columns a={params.metadata_id:q} b={params.clade_membership_id:q} \
-        --output-metadata {output.merged_metadata:q}
+            --metadata a={input.metadata:q} b={input.clade_membership:q} \
+            --metadata-id-columns a={params.metadata_id:q} b={params.clade_membership_id:q} \
+            --output-metadata {output.merged_metadata:q} \
+            --output-metadata-id {params.metadata_id:q}
         """
 
 rule fill_in_clade_membership:
@@ -84,7 +86,6 @@ rule filter:
         "benchmarks/{build}/filtered.txt",
     params:
         filter_params = lambda wildcard: config['filter'][wildcard.build],
-        strain_id = config.get("strain_id_field", "strain"),
     shell:
         r"""
         exec &> >(tee {log:q})
@@ -92,7 +93,6 @@ rule filter:
         augur filter \
             --sequences {input.sequences:q} \
             --metadata {input.metadata:q} \
-            --metadata-id-columns {params.strain_id:q} \
             --exclude {input.exclude:q} \
             --include {input.include:q} \
             --output-sequences {output.sequences:q} \

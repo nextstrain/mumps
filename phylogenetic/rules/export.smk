@@ -68,8 +68,6 @@ rule export:
         "logs/{build}/export.txt",
     benchmark:
         "benchmarks/{build}/export.txt",
-    params:
-        strain_id = config.get("strain_id_field", "strain"),
     shell:
         r"""
         exec &> >(tee {log:q})
@@ -77,7 +75,6 @@ rule export:
         augur export v2 \
             --tree {input.tree:q} \
             --metadata {input.metadata:q} \
-            --metadata-id-columns {params.strain_id:q} \
             --node-data {input.branch_lengths:q} {input.traits:q} {input.nt_muts:q} {input.aa_muts:q} \
             --lat-longs {input.lat_longs:q} \
             --colors {input.colors:q} \
@@ -100,7 +97,6 @@ rule tip_frequencies:
         "logs/{build}/tip_frequencies.txt"
     params:
         args = lambda w: config["tip_frequencies"][w.build],
-        strain_id = config["strain_id_field"],
     shell:
         r"""
         exec &> >(tee {log:q})
@@ -108,7 +104,6 @@ rule tip_frequencies:
         augur frequencies \
             --tree {input.tree} \
             --metadata {input.metadata} \
-            --metadata-id-columns {params.strain_id} \
             --output {output.tip_freq} \
             {params.args}
         """
