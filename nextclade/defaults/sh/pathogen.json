@@ -46,7 +46,6 @@
   },
   "defaultCds": "SH",
   "generalParams": {
-    "includeReference": true,
     "includeNearestNodeInfo": true
   }
 }
