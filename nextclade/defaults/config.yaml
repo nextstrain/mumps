@@ -18,6 +18,7 @@ strain_id_field: "accession"
 # If not defined, use {fallback} column
 clade_membership:
   metadata: "{build}/reference_strains.tsv"
+  id_field: "accession"
   fallback: "MuV_genotype"
 
 filter:

@@ -29,7 +29,7 @@ rule merge_clade_membership:
         "benchmarks/{build}/merge_clade_membership.txt",
     params:
         metadata_id=config.get("strain_id_field", "strain"),
-        clade_membership_id=config.get("strain_id_field", "strain"),
+        clade_membership_id=config["clade_membership"]["id_field"],
     shell:
         r"""
         exec &> >(tee {log:q})
