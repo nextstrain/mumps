@@ -6,8 +6,8 @@ inputs:
   - name: ncbi
     sequences: "https://data.nextstrain.org/files/workflows/mumps/sequences.fasta.zst"
     metadata: "https://data.nextstrain.org/files/workflows/mumps/metadata.tsv.zst"
+    id_field: "accession"
 
-strain_id_field: "accession"
 reference: "reference.gb"
 
 

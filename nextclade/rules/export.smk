@@ -78,8 +78,6 @@ rule export:
         "logs/{build}/export.txt",
     benchmark:
         "benchmarks/{build}/export.txt",
-    params:
-        strain_id = config.get("strain_id_field", "strain"),
     shell:
         r"""
         exec &> >(tee {log:q})
@@ -87,7 +85,6 @@ rule export:
         augur export v2 \
             --tree {input.tree:q} \
             --metadata {input.metadata:q} \
-            --metadata-id-columns {params.strain_id:q} \
             --node-data {input.branch_lengths:q} {input.traits:q} {input.muts:q} \
             --lat-longs {input.lat_longs:q} \
             --colors {input.colors:q} \

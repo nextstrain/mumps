@@ -36,8 +36,6 @@ rule subsample:
         "logs/{build}/subsample.txt",
     benchmark:
         "benchmarks/{build}/subsample.txt",
-    params:
-        strain_id = config.get("strain_id_field", "strain"),
     shell:
         r"""
         exec &> >(tee {log:q})
@@ -45,7 +43,6 @@ rule subsample:
         augur subsample \
             --sequences {input.sequences:q} \
             --metadata {input.metadata:q} \
-            --metadata-id-columns {params.strain_id:q} \
             --output-sequences {output.sequences:q} \
             --output-metadata {output.metadata:q} \
             --config {input.config}

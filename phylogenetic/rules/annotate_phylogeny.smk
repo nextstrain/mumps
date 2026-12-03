@@ -100,7 +100,6 @@ rule traits:
         "benchmarks/{build}/traits.txt",
     params:
         args = lambda w: config['traits'][w.build],
-        strain_id = config.get("strain_id_field", "strain"),
     shell:
         r"""
         exec &> >(tee {log:q})
@@ -108,7 +107,6 @@ rule traits:
         augur traits \
             --tree {input.tree:q} \
             --metadata {input.metadata:q} \
-            --metadata-id-columns {params.strain_id:q} \
             --output {output.node_data:q} \
             {params.args}
         """

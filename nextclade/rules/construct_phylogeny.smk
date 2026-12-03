@@ -56,7 +56,6 @@ rule refine:
         "benchmarks/{build}/refine.txt",
     params:
         refine_params = lambda wildcard: config['refine'][wildcard.build],
-        strain_id = config.get("strain_id_field", "strain"),
     shell:
         r"""
         exec &> >(tee {log:q})
@@ -65,7 +64,6 @@ rule refine:
             --tree {input.tree:q} \
             --alignment {input.alignment:q} \
             --metadata {input.metadata:q} \
-            --metadata-id-columns {params.strain_id:q} \
             --output-tree {output.tree:q} \
             --output-node-data {output.node_data:q} \
             {params.refine_params}
