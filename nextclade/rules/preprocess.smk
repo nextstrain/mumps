@@ -28,7 +28,7 @@ rule merge_clade_membership:
     benchmark:
         "benchmarks/{build}/merge_clade_membership.txt",
     params:
-        # Hard-coded id field from from phylogenetic/rules/merge_inputs.smk
+        # Hard-coded id field from phylogenetic/rules/merge_inputs.smk
         metadata_id="id",
         clade_membership_id=config['clade_membership']['id_field'],
     shell:
@@ -39,7 +39,7 @@ rule merge_clade_membership:
             --metadata a={input.metadata:q} b={input.clade_membership:q} \
             --metadata-id-columns a={params.metadata_id:q} b={params.clade_membership_id:q} \
             --output-metadata {output.merged_metadata:q} \
-            --output-metadata-id {params.metadata_id:q}
+            --output-metadata-id-column {params.metadata_id:q}
         """
 
 rule fill_in_clade_membership:
