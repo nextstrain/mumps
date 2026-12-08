@@ -1,0 +1,140 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Mumps Phylogenetic Workflow Configuration
+description: >-
+  This is the schema for the Nextstrain mumps phylogenetic workflow's
+  configuration file.
+
+$defs:
+  per_build_map: &per_build_map
+    type: object
+    additionalProperties: false
+    propertyNames:
+      title: Build name
+      description: Build name (e.g. 'global')
+
+  input_item:
+    type: object
+    additionalProperties: false
+    required:
+      - name
+    anyOf:
+      - required: [metadata, id_field]
+      - required: [sequences]
+    properties:
+      name:
+        type: string
+      metadata:
+        type: string
+      id_field:
+        type: string
+      sequences:
+        type: string
+
+  # An argument string passed directly to a command in the workflow. To be
+  # parsed/validated by the command at run time (e.g. argparse).
+  argument_string:
+    type: string
+
+type: object
+additionalProperties: false
+properties:
+  builds:
+    type: array
+    items:
+      type: string
+    minItems: 1
+  inputs:
+    type: array
+    items:
+      $ref: "#/$defs/input_item"
+  additional_inputs:
+    type: array
+    items:
+      $ref: "#/$defs/input_item"
+  use_remote_files:
+    type: boolean
+    description: >-
+      Whether to use remote input files. When re-running the workflow in the
+      same analysis directory, set to False to use the locally cached input files.
+  reference:
+    type: string
+    description: Reference file used for align and translate.
+  subsample: &subsample_config
+    <<: *per_build_map
+    description: >-
+      Subsampling configuration. When using --configfile, it is recommended to
+      use 'custom_subsample' instead to ignore default subsampling configuration.
+    patternProperties:
+      "^.*$":
+        $ref: "https://nextstrain.org/schemas/augur/subsample-config/v1"
+  custom_subsample:
+    <<: *subsample_config
+    description: >-
+      Custom subsampling configuration. When using --configfile, this is
+      recommended over 'subsample' to ignore default subsampling configuration.
+  refine:
+    <<: *per_build_map
+    description: Map of build name strings (e.g. 'global') to `augur refine` argument strings.
+    patternProperties:
+      "^.*$":
+        $ref: "#/$defs/argument_string"
+  ancestral:
+    <<: *per_build_map
+    description: >-
+      Map of build name strings (e.g. 'global') to `augur ancestral` argument strings,
+      except for the optional `root_sequence` param to provide the file for the `--root-sequence` argument
+    properties:
+      root_sequence:
+        type: string
+    patternProperties:
+      "^.*$":
+        $ref: "#/$defs/argument_string"
+  traits:
+    <<: *per_build_map
+    description: Map of build name strings (e.g. 'global') to `augur traits` argument strings.
+    patternProperties:
+      "^.*$":
+        $ref: "#/$defs/argument_string"
+  colors:
+    type: object
+    additionalProperties: false
+    description: Files use to generate the colorings for the final Auspice build.
+    required:
+      - color_orderings
+      - color_schemes
+    properties:
+      color_orderings:
+        type: string
+        description: >-
+          TSV defining the color ordering, with the first column containing the
+          field name and second column containing the field value.
+      color_schemes:
+        type: string
+        description: >-
+          TSV defining color schemes, where each line is a different color
+          scheme separated by tabs.
+  export:
+    type: object
+    additionalProperties: false
+    required:
+      - auspice_config
+      - description
+      - lat_longs
+    properties:
+      auspice_config:
+        type: string
+      description:
+        type: string
+      lat_longs:
+        type: string
+  tip_frequencies:
+    <<: *per_build_map
+    description: Map of build name strings (e.g. 'global') to argument strings.
+    patternProperties:
+      "^.*$":
+        $ref: "#/$defs/argument_string"
+  custom_rules:
+    type: array
+    description: Custom Snakemake rule files to include. If used, this will disable config schema validation.
+    items:
+      type: string
