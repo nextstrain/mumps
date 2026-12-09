@@ -14,21 +14,25 @@ $defs:
 
   input_item:
     type: object
-    additionalProperties: false
+    unevaluatedProperties: false
     required:
       - name
     anyOf:
-      - required: [metadata, id_field]
+      - required: [metadata]
       - required: [sequences]
     properties:
       name:
         type: string
       metadata:
         type: string
-      id_field:
-        type: string
       sequences:
         type: string
+    dependentSchemas:
+      metadata:
+        properties:
+          id_field:
+            type: string
+        required: [id_field]
 
   # An argument string passed directly to a command in the workflow. To be
   # parsed/validated by the command at run time (e.g. argparse).
