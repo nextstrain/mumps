@@ -5,9 +5,15 @@ OUTPUTS:
 
     results/run_config.yaml
 """
+from pathlib import Path
+
+
 def main():
+    dump_and_validate(
+        "results/run_config.yaml",
+        Path(workflow.basedir) / "config.schema.yaml"
+    )
     write_subsample_config()
-    write_config("results/run_config.yaml")
 
 
 def conditional(option, argument):
