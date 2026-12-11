@@ -4,6 +4,7 @@ This part of the workflow deals with configuration.
 OUTPUTS:
 
     results/run_config.yaml
+    results/{build}/{rule}_config.yaml
 """
 from pathlib import Path
 
@@ -18,7 +19,7 @@ def main():
         schema_path
     )
     validate_config_values()
-    write_subsample_config(schema_path)
+    write_rule_configs(schema_path)
 
 
 def conditional(option, argument):
@@ -50,7 +51,7 @@ def validate_config_values():
     # for each build listed in config.builds. (Extra values are allowed so that
     # you can specify a custom subset of builds via --config or similar.)
     for key in ["subsample", "refine", "ancestral", "traits", "tip_frequencies"]:
-        # Validate custom_subsample if it's present since it takes precedence in write_subsample_config.
+        # Validate custom_subsample if it's present since it takes precedence in write_rule_configs.
         if "custom_subsample" in config and key == "subsample":
             key = "custom_subsample"
 
@@ -61,7 +62,7 @@ def validate_config_values():
             )
 
 
-def write_subsample_config(schema_path):
+def write_rule_configs(schema_path):
     schema = load_json_schema_locally(schema_path).schema
 
     for build in config["builds"]:
@@ -71,6 +72,20 @@ def write_subsample_config(schema_path):
             **config[subsample_key][build],
         }
         write_config(f"results/{build}/subsample_config.yaml", section=[subsample_key, build])
+
+    for rule in ["refine"]:
+        for build in config["builds"]:
+            config[rule][build] = {
+                # Add $schema for augur.config.get_referenced_files().
+                # This isn't entirely accurate because the workflow config
+                # takes a subset of the Augur command's config schema, but
+                # the nuance doesn't matter for get_referenced_files().
+                "$schema": get_external_ref(schema["properties"][rule]),
+
+                **config[rule][build],
+            }
+
+            write_config(f"results/{build}/{rule}_config.yaml", section=[rule, build])
 
 
 def get_external_ref(rule_schema):

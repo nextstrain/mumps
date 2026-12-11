@@ -63,21 +63,21 @@ subsample:
         max_sequences: 4000
         min_date: 1950
 
-# https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/refine.html
+# https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/refine.html#configuration-file
 refine:
-  north-america: >-
-    --coalescent "opt"
-    --date-inference "marginal"
-    --timetree
-    --date-confidence
-    --clock-filter-iqd 4
-    --divergence-units "mutations-per-site"
-  global: >-
-    --coalescent "opt"
-    --date-inference "marginal"
-    --timetree
-    --date-confidence
-    --divergence-units "mutations-per-site"
+  north-america:
+    coalescent: "opt"
+    date_inference: "marginal"
+    timetree: True
+    date_confidence: True
+    clock_filter_iqd: 4
+    divergence_units: "mutations-per-site"
+  global:
+    coalescent: "opt"
+    date_inference: "marginal"
+    timetree: True
+    date_confidence: True
+    divergence_units: "mutations-per-site"
 
 # https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/ancestral.html
 ancestral:
