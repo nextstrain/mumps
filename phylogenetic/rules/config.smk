@@ -7,14 +7,18 @@ OUTPUTS:
 """
 from pathlib import Path
 
+# Import to be used in downstream rules
+from augur.config import get_referenced_files
+
 
 def main():
+    schema_path = Path(workflow.basedir) / "config.schema.yaml"
     dump_and_validate(
         "results/run_config.yaml",
-        Path(workflow.basedir) / "config.schema.yaml"
+        schema_path
     )
     validate_config_values()
-    write_subsample_config()
+    write_subsample_config(schema_path)
 
 
 def conditional(option, argument):
@@ -57,13 +61,25 @@ def validate_config_values():
             )
 
 
-def write_subsample_config():
+def write_subsample_config(schema_path):
+    schema = load_json_schema_locally(schema_path).schema
+
     for build in config["builds"]:
-        if "custom_subsample" in config:
-            section = ["custom_subsample", build]
-        else:
-            section = ["subsample", build]
-        write_config(f"results/{build}/subsample_config.yaml", section=section)
+        subsample_key = "custom_subsample" if "custom_subsample" in config else "subsample"
+        config[subsample_key][build] = {
+            "$schema": get_external_ref(schema["properties"][subsample_key]),
+            **config[subsample_key][build],
+        }
+        write_config(f"results/{build}/subsample_config.yaml", section=[subsample_key, build])
+
+
+def get_external_ref(rule_schema):
+    """Return the Augur config schema URL that a per-build rule section refers to."""
+    build_schema = rule_schema["patternProperties"]["^.*$"]
+    # Sections that can be disabled (e.g. traits) wrap the $ref in oneOf.
+    for spec in [build_schema, *build_schema.get("oneOf", [])]:
+        if "$ref" in spec:
+            return spec["$ref"]
 
 
 try:

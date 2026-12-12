@@ -21,7 +21,7 @@ This part of the workflow usually includes the following steps:
 
 See Augur's usage docs for these commands for more details.
 """
-from augur.subsample import get_referenced_files
+
 
 rule subsample:
     input:
