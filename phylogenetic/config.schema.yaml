@@ -90,10 +90,10 @@ properties:
         $ref: "https://nextstrain.org/schemas/augur/ancestral-config"
   traits:
     <<: *per_build_map
-    description: Map of build name strings (e.g. 'global') to `augur traits` argument strings.
+    description: Traits configuration per build.
     patternProperties:
       "^.*$":
-        $ref: "#/$defs/argument_string"
+        $ref: "https://nextstrain.org/schemas/augur/traits-config"
   colors:
     type: object
     additionalProperties: false

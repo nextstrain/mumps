@@ -86,21 +86,21 @@ rule traits:
     input:
         tree = "results/{build}/tree.nwk",
         metadata = "results/{build}/subsampled.tsv",
+        config = "results/{build}/traits_config.yaml",
+        referenced_files = lambda w: get_referenced_files(f"results/{w.build}/traits_config.yaml"),
     output:
         node_data = "results/{build}/traits.json",
     log:
         "logs/{build}/traits.txt",
     benchmark:
         "benchmarks/{build}/traits.txt",
-    params:
-        args = lambda w: config['traits'][w.build],
     shell:
         r"""
         exec &> >(tee {log:q})
 
         augur traits \
+            --config {input.config:q} \
             --tree {input.tree:q} \
             --metadata {input.metadata:q} \
-            --output {output.node_data:q} \
-            {params.args}
+            --output {output.node_data:q}
         """
