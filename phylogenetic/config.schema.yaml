@@ -76,6 +76,12 @@ properties:
     description: >-
       Custom subsampling configuration. When using --configfile, this is
       recommended over 'subsample' to ignore default subsampling configuration.
+  align:
+    <<: *per_build_map
+    description: Align configuration per build.
+    patternProperties:
+      "^.*$":
+        $ref: "https://nextstrain.org/schemas/augur/align-config"
   refine:
     <<: *per_build_map
     description: Refine configuration per build.

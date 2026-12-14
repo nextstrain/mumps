@@ -55,7 +55,8 @@ rule align:
     """
     input:
         sequences = "results/{build}/subsampled.fasta",
-        reference = resolve_config_path(config['reference']),
+        config = "results/{build}/align_config.yaml",
+        referenced_files = lambda w: get_referenced_files(f"results/{w.build}/align_config.yaml"),
     output:
         alignment = "results/{build}/aligned.fasta",
     log:
@@ -67,9 +68,7 @@ rule align:
         exec &> >(tee {log:q})
 
         augur align \
+            --config {input.config:q} \
             --sequences {input.sequences:q} \
-            --reference-sequence {input.reference:q} \
-            --output {output.alignment:q} \
-            --fill-gaps \
-            --remove-reference
+            --output {output.alignment:q}
         """

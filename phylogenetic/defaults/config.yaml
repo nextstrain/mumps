@@ -63,6 +63,17 @@ subsample:
         max_sequences: 4000
         min_date: 1950
 
+# https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/align.html#configuration-file
+align:
+  north-america:
+    reference_sequence: "reference.gb"
+    fill_gaps: True
+    remove_reference: True
+  global:
+    reference_sequence: "reference.gb"
+    fill_gaps: True
+    remove_reference: True
+
 # https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/refine.html#configuration-file
 refine:
   north-america:
