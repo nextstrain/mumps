@@ -37,29 +37,23 @@ rule ancestral:
     input:
         tree = "results/{build}/tree.nwk",
         alignment = "results/{build}/aligned.fasta",
+        config = "results/{build}/ancestral_config.yaml",
+        referenced_files = lambda w: get_referenced_files(f"results/{w.build}/ancestral_config.yaml"),
     output:
         node_data = "results/{build}/nt_muts.json",
     log:
         "logs/{build}/ancestral.txt",
     benchmark:
         "benchmarks/{build}/ancestral.txt",
-    params:
-        args = lambda w: config["ancestral"][w.build],
-        root_sequence=lambda w: (
-            ("--root-sequence " + resolve_config_path(config["ancestral"]["root_sequence"])(w))
-            if config["ancestral"].get("root_sequence")
-            else ""
-        ),
     shell:
         r"""
         exec &> >(tee {log:q})
 
         augur ancestral \
+            --config {input.config:q} \
             --tree {input.tree:q} \
             --alignment {input.alignment:q} \
-            --output-node-data {output.node_data:q} \
-            {params.root_sequence} \
-            {params.args}
+            --output-node-data {output.node_data:q}
         """
 
 rule translate:

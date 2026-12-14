@@ -79,13 +79,14 @@ refine:
     date_confidence: True
     divergence_units: "mutations-per-site"
 
-# https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/ancestral.html
+# https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/ancestral.html#configuration-file
 ancestral:
-  root_sequence: "reference.gb"
-  north-america: >-
-    --inference "joint"
-  global: >-
-    --inference "joint"
+  north-america:
+    inference: "joint"
+    root_sequence: "reference.gb"
+  global:
+    inference: "joint"
+    root_sequence: "reference.gb"
 
 # https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/traits.html
 traits:

@@ -84,15 +84,10 @@ properties:
         $ref: "https://nextstrain.org/schemas/augur/refine-config"
   ancestral:
     <<: *per_build_map
-    description: >-
-      Map of build name strings (e.g. 'global') to `augur ancestral` argument strings,
-      except for the optional `root_sequence` param to provide the file for the `--root-sequence` argument
-    properties:
-      root_sequence:
-        type: string
+    description: Ancestral configuration per build.
     patternProperties:
       "^.*$":
-        $ref: "#/$defs/argument_string"
+        $ref: "https://nextstrain.org/schemas/augur/ancestral-config"
   traits:
     <<: *per_build_map
     description: Map of build name strings (e.g. 'global') to `augur traits` argument strings.
