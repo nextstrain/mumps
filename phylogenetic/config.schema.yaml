@@ -128,10 +128,10 @@ properties:
         type: string
   tip_frequencies:
     <<: *per_build_map
-    description: Map of build name strings (e.g. 'global') to argument strings.
+    description: Tip frequencies configuration per build.
     patternProperties:
       "^.*$":
-        $ref: "#/$defs/argument_string"
+        $ref: "https://nextstrain.org/schemas/augur/frequencies-config"
   custom_rules:
     type: array
     description: Custom Snakemake rule files to include. If used, this will disable config schema validation.

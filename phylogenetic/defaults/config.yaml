@@ -117,19 +117,19 @@ export:
   auspice_config: "{build}/auspice_config.json"
   description: "description.md"
 
-# https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/frequencies.html
+# https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/frequencies.html#configuration-file
 tip_frequencies:
   # --min-date: 2006 since there is an increase in mumps samples at that time
   # --narrow-bandwidth: Quarterly or every 3 months (3 /12.0 = 0.25)
-  north-america: >-
-    --min-date "2006-01-01"
-    --max-date "12M"
-    --narrow-bandwidth 0.25
-    --proportion-wide 0.0
-    --method kde
-  global: >-
-    --min-date "2006-01-01"
-    --max-date "12M"
-    --narrow-bandwidth 0.25
-    --proportion-wide 0.0
-    --method kde
+  north-america:
+    min_date: "2006-01-01"
+    max_date: "12M"
+    narrow_bandwidth: 0.25
+    proportion_wide: 0.0
+    method: kde
+  global:
+    min_date: "2006-01-01"
+    max_date: "12M"
+    narrow_bandwidth: 0.25
+    proportion_wide: 0.0
+    method: kde
