@@ -79,6 +79,12 @@ properties:
     patternProperties:
       "^.*$":
         $ref: "https://nextstrain.org/schemas/augur/align-config"
+  tree:
+    <<: *per_build_map
+    description: Tree configuration per build.
+    patternProperties:
+      "^.*$":
+        $ref: "https://nextstrain.org/schemas/augur/tree-config"
   refine:
     <<: *per_build_map
     description: Refine configuration per build.

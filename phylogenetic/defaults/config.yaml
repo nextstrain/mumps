@@ -71,6 +71,13 @@ align:
     fill_gaps: True
     remove_reference: True
 
+# https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/tree.html#configuration-file
+tree:
+  north-america:
+    method: "iqtree"
+  global:
+    method: "iqtree"
+
 # https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/refine.html#configuration-file
 refine:
   north-america:
