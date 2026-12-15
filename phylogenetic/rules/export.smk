@@ -91,19 +91,19 @@ rule tip_frequencies:
     input:
         tree = "results/{build}/tree.nwk",
         metadata = "results/{build}/subsampled.tsv",
+        config = "results/{build}/tip_frequencies_config.yaml",
+        referenced_files = lambda w: get_referenced_files(f"results/{w.build}/tip_frequencies_config.yaml"),
     output:
         tip_freq = "auspice/mumps_{build}_tip-frequencies.json"
     log:
         "logs/{build}/tip_frequencies.txt"
-    params:
-        args = lambda w: config["tip_frequencies"][w.build],
     shell:
         r"""
         exec &> >(tee {log:q})
 
         augur frequencies \
+            --config {input.config:q} \
             --tree {input.tree} \
             --metadata {input.metadata} \
-            --output {output.tip_freq} \
-            {params.args}
+            --output {output.tip_freq}
         """

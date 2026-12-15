@@ -37,29 +37,23 @@ rule ancestral:
     input:
         tree = "results/{build}/tree.nwk",
         alignment = "results/{build}/aligned.fasta",
+        config = "results/{build}/ancestral_config.yaml",
+        referenced_files = lambda w: get_referenced_files(f"results/{w.build}/ancestral_config.yaml"),
     output:
         node_data = "results/{build}/nt_muts.json",
     log:
         "logs/{build}/ancestral.txt",
     benchmark:
         "benchmarks/{build}/ancestral.txt",
-    params:
-        args = lambda w: config["ancestral"][w.build],
-        root_sequence=lambda w: (
-            ("--root-sequence " + resolve_config_path(config["ancestral"]["root_sequence"])(w))
-            if config["ancestral"].get("root_sequence")
-            else ""
-        ),
     shell:
         r"""
         exec &> >(tee {log:q})
 
         augur ancestral \
+            --config {input.config:q} \
             --tree {input.tree:q} \
             --alignment {input.alignment:q} \
-            --output-node-data {output.node_data:q} \
-            {params.root_sequence} \
-            {params.args}
+            --output-node-data {output.node_data:q}
         """
 
 rule translate:
@@ -67,7 +61,8 @@ rule translate:
     input:
         tree = "results/{build}/tree.nwk",
         node_data = "results/{build}/nt_muts.json",
-        reference = resolve_config_path(config['reference']),
+        config = "results/{build}/translate_config.yaml",
+        referenced_files = lambda w: get_referenced_files(f"results/{w.build}/translate_config.yaml"),
     output:
         node_data = "results/{build}/aa_muts.json",
     log:
@@ -79,9 +74,9 @@ rule translate:
         exec &> >(tee {log:q})
 
         augur translate \
+            --config {input.config:q} \
             --tree {input.tree:q} \
             --ancestral-sequences {input.node_data:q} \
-            --reference-sequence {input.reference:q} \
             --output {output.node_data:q}
         """
 
@@ -92,21 +87,21 @@ rule traits:
     input:
         tree = "results/{build}/tree.nwk",
         metadata = "results/{build}/subsampled.tsv",
+        config = "results/{build}/traits_config.yaml",
+        referenced_files = lambda w: get_referenced_files(f"results/{w.build}/traits_config.yaml"),
     output:
         node_data = "results/{build}/traits.json",
     log:
         "logs/{build}/traits.txt",
     benchmark:
         "benchmarks/{build}/traits.txt",
-    params:
-        args = lambda w: config['traits'][w.build],
     shell:
         r"""
         exec &> >(tee {log:q})
 
         augur traits \
+            --config {input.config:q} \
             --tree {input.tree:q} \
             --metadata {input.metadata:q} \
-            --output {output.node_data:q} \
-            {params.args}
+            --output {output.node_data:q}
         """
