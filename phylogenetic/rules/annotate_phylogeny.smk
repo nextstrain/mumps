@@ -61,7 +61,8 @@ rule translate:
     input:
         tree = "results/{build}/tree.nwk",
         node_data = "results/{build}/nt_muts.json",
-        reference = resolve_config_path(config['reference']),
+        config = "results/{build}/translate_config.yaml",
+        referenced_files = lambda w: get_referenced_files(f"results/{w.build}/translate_config.yaml"),
     output:
         node_data = "results/{build}/aa_muts.json",
     log:
@@ -73,9 +74,9 @@ rule translate:
         exec &> >(tee {log:q})
 
         augur translate \
+            --config {input.config:q} \
             --tree {input.tree:q} \
             --ancestral-sequences {input.node_data:q} \
-            --reference-sequence {input.reference:q} \
             --output {output.node_data:q}
         """
 

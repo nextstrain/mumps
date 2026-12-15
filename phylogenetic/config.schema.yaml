@@ -60,9 +60,6 @@ properties:
     description: >-
       Whether to use remote input files. When re-running the workflow in the
       same analysis directory, set to False to use the locally cached input files.
-  reference:
-    type: string
-    description: Reference file used for align and translate.
   subsample: &subsample_config
     <<: *per_build_map
     description: >-
@@ -94,6 +91,12 @@ properties:
     patternProperties:
       "^.*$":
         $ref: "https://nextstrain.org/schemas/augur/ancestral-config"
+  translate:
+    <<: *per_build_map
+    description: Translate configuration per build.
+    patternProperties:
+      "^.*$":
+        $ref: "https://nextstrain.org/schemas/augur/translate-config"
   traits:
     <<: *per_build_map
     description: Traits configuration per build.

@@ -73,7 +73,7 @@ def write_rule_configs(schema_path):
         }
         write_config(f"results/{build}/subsample_config.yaml", section=[subsample_key, build])
 
-    for rule in ["align", "refine", "ancestral", "traits", "tip_frequencies"]:
+    for rule in ["align", "refine", "ancestral", "translate", "traits", "tip_frequencies"]:
         for build in config["builds"]:
             config[rule][build] = {
                 # Add $schema for augur.config.get_referenced_files().

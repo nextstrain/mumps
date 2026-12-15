@@ -8,9 +8,6 @@ inputs:
     metadata: "https://data.nextstrain.org/files/workflows/mumps/metadata.tsv.zst"
     id_field: "accession"
 
-reference: "reference.gb"
-
-
 ####### Rule-specific parameters #######
 #
 # Most parameters are configured in argument strings given to Augur's command
@@ -98,6 +95,13 @@ ancestral:
   global:
     inference: "joint"
     root_sequence: "reference.gb"
+
+# https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/translate.html#configuration-file
+translate:
+  north-america:
+    reference_sequence: "reference.gb"
+  global:
+    reference_sequence: "reference.gb"
 
 # https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/traits.html#configuration-file
 traits:
