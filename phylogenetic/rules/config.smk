@@ -13,6 +13,7 @@ def main():
         "results/run_config.yaml",
         Path(workflow.basedir) / "config.schema.yaml"
     )
+    validate_config_values()
     write_subsample_config()
 
 
@@ -33,6 +34,27 @@ def conditional(option, argument):
     if isinstance(argument, int) or isinstance(argument, float) or isinstance(argument, str):
         return [option, argument]
     raise WorkflowError(f"Workflow function conditional() received an argument value of unexpected type: {type(argument).__name__}")
+
+
+def validate_config_values():
+    """
+    Perform custom value checks that can't be handled by schema validation.
+    """
+    global config
+
+    # Config keys whose value must be a dict keyed by build name, with one entry
+    # for each build listed in config.builds. (Extra values are allowed so that
+    # you can specify a custom subset of builds via --config or similar.)
+    for key in ["subsample", "refine", "ancestral", "traits", "tip_frequencies"]:
+        # Validate custom_subsample if it's present since it takes precedence in write_subsample_config.
+        if "custom_subsample" in config and key == "subsample":
+            key = "custom_subsample"
+
+        if missing_builds := set(config["builds"]) - set(config[key]):
+            raise InvalidConfigError(
+                f"The keys of 'config.{key}' must contain all requested builds; "
+                f"you are currently missing ({', '.join(sorted(missing_builds))})"
+            )
 
 
 def write_subsample_config():
