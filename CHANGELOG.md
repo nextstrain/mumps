@@ -6,6 +6,8 @@ the outputs of the workflows.
 
 ## 2026
 
+* 9 December 2026: phylogenetic workflow configuration is now validated against a strict schema.
+  The workflow will error if your configuration has extraneous entries that were previously ignored.
 * 3 December 2026: phylogenetic and nextclade - Support per input id fields. **This is a breaking change**.
   * The config param `strain_id_field` has been replaced by input-specific `id_field` params.
 * 14 October 2026: phylogenetic - support use of cached remote inputs
