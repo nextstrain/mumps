@@ -10,24 +10,9 @@ inputs:
 
 ####### Rule-specific parameters #######
 #
-# Most parameters are configured in argument strings given to Augur's command
-# line interface. See each command's reference page for detailed usage docs.
-#
-#   <rule>:
-#     <build>: <argument string>
-#
-# Strings can be formatted across multiple lines in YAML for readability. The '>'
-# block style indicator replaces newlines with spaces, and the '-' block chomping
-# indicator strips trailing newlines.
-#
-# File references have dedicated YAML config parameters. While they are
-# mentioned on Augur command reference pages, they should *not* be configured in
-# argument strings, but instead using their dedicated YAML config parameters.
-# They can be customized per build by referencing '{build}' in the path.
+# Most parameters are configured in YAML config given to the Augur `--config`
+# command line option. See each command's reference page for detailed usage docs.
 
-# Subsample is different. Instead of an argument string, it takes a YAML
-# configuration which must follow a specific schema.
-#
 # https://docs.nextstrain.org/projects/augur/en/stable/usage/cli/subsample.html#configuration
 subsample:
   north-america:

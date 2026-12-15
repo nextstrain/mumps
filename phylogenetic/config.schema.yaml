@@ -34,11 +34,6 @@ $defs:
             type: string
         required: [id_field]
 
-  # An argument string passed directly to a command in the workflow. To be
-  # parsed/validated by the command at run time (e.g. argparse).
-  argument_string:
-    type: string
-
 type: object
 additionalProperties: false
 properties:
